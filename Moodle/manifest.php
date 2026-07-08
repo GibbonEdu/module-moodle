@@ -27,14 +27,14 @@ $description = 'A module to support support Moodle Integration. This module has 
 $entryURL = '';
 $type = 'Additional';
 $category = '';
-$version = '1.1.02';
+$version = '1.2.00';
 $author = "Gibbon Foundation";
 $url = "https://gibbonedu.org";
 
 //Module tables
-$moduleTables[0] = "CREATE VIEW moodleUser AS SELECT username, preferredName, surname, email, website FROM gibbonPerson JOIN gibbonRole ON (gibbonRole.gibbonRoleID=gibbonPerson.gibbonRoleIDPrimary) WHERE (category='Student' OR category='Staff') AND status='Full';";
-$moduleTables[1] = "CREATE VIEW moodleCourse AS SELECT * FROM `gibbonCourse` WHERE gibbonSchoolYearID=(SELECT gibbonSchoolYearID FROM gibbonSchoolYear Where status='Current');";
-$moduleTables[2] = "CREATE VIEW moodleEnrolment AS SELECT DISTINCT gibbonCourse.gibbonCourseID, gibbonCourse.name, username, role FROM gibbonCourse JOIN gibbonCourseClass ON (gibbonCourseClass.gibbonCourseID=gibbonCourse.gibbonCourseID) JOIN gibbonCourseClassPerson ON (gibbonCourseClassPerson.gibbonCourseClassID=gibbonCourseClass.gibbonCourseClassID) JOIN gibbonPerson ON (gibbonCourseClassPerson.gibbonPersonID=gibbonPerson.gibbonPersonID) WHERE status='Full' AND  gibbonSchoolYearID=(SELECT gibbonSchoolYearID FROM gibbonSchoolYear Where status='Current');";
+$moduleTables[0] = "CREATE VIEW moodleUser AS SELECT LOWER(REPLACE(gibbonPerson.username, ' ', '')) AS username, gibbonPerson.preferredName, gibbonPerson.surname, gibbonPerson.email, gibbonPerson.website FROM gibbonPerson JOIN gibbonRole ON (gibbonRole.gibbonRoleID=gibbonPerson.gibbonRoleIDPrimary) WHERE (gibbonRole.category='Student' OR gibbonRole.category='Staff') AND gibbonPerson.status='Full';";
+$moduleTables[1] = "CREATE VIEW moodleCourse AS SELECT gibbonCourse.* FROM gibbonCourse WHERE gibbonCourse.gibbonSchoolYearID=(SELECT gibbonSchoolYear.gibbonSchoolYearID FROM gibbonSchoolYear WHERE gibbonSchoolYear.status='Current');";
+$moduleTables[2] = "CREATE VIEW moodleEnrolment AS SELECT DISTINCT gibbonCourse.gibbonCourseID, gibbonCourse.name, LOWER(REPLACE(gibbonPerson.username, ' ', '')) AS username, CASE WHEN gibbonCourseClassPerson.role='Teacher' THEN 'editingteacher' WHEN gibbonCourseClassPerson.role='Student' THEN 'student' ELSE LOWER(REPLACE(gibbonCourseClassPerson.role, ' ', '')) END AS role FROM gibbonCourse JOIN gibbonCourseClass ON (gibbonCourseClass.gibbonCourseID=gibbonCourse.gibbonCourseID) JOIN gibbonCourseClassPerson ON (gibbonCourseClassPerson.gibbonCourseClassID=gibbonCourseClass.gibbonCourseClassID) JOIN gibbonPerson ON (gibbonCourseClassPerson.gibbonPersonID=gibbonPerson.gibbonPersonID) WHERE gibbonPerson.status='Full' AND gibbonCourse.gibbonSchoolYearID=(SELECT gibbonSchoolYear.gibbonSchoolYearID FROM gibbonSchoolYear WHERE gibbonSchoolYear.status='Current');";
 
 //Action rows (none)
 ;

@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+v1.2.00
+-------
+Updated moodleUser and moodleEnrolment views to normalize usernames for Moodle sync and Updated moodleEnrolment role export to Moodle role shortnames
+
 v1.1.02
 -------
 Fixed JS bug introduced in ownership transfer
